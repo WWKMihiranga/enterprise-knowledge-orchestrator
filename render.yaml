@@ -1,0 +1,40 @@
+# Render Blueprint — defines the backend service as code.
+#
+# After connecting this repo to Render, point it at this file ("Blueprint")
+# and Render will create the service automatically. You still need to set
+# the environment variables in the Render dashboard before first deploy.
+
+services:
+  - type: web
+    name: eko-backend
+    runtime: docker
+    plan: free
+    region: oregon  # closest free region to most clients; change if needed
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .  # build from project root so Dockerfile can see sample_data/
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Required — set these in the Render dashboard (NOT in this file)
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # Optional — LangSmith. Leave unset to disable.
+      - key: LANGCHAIN_TRACING_V2
+        sync: false
+      - key: LANGCHAIN_API_KEY
+        sync: false
+      - key: LANGCHAIN_PROJECT
+        value: enterprise-knowledge-orchestrator
+      # Static — fine to commit
+      - key: PRODUCTION
+        value: "true"
+      - key: GUNICORN_WORKERS
+        value: "1"
+      - key: GUNICORN_TIMEOUT
+        value: "120"
+      - key: LOG_LEVEL
+        value: INFO

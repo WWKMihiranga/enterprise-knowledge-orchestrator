@@ -1,0 +1,30 @@
+# Core
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+gunicorn==23.0.0
+pydantic==2.9.0
+python-dotenv==1.0.1
+
+# LangGraph + LangChain + Groq
+langgraph==0.2.40
+langchain==0.3.7
+langchain-groq==0.2.1
+langchain-community==0.3.5
+
+# Observability (Phase 4)
+langsmith==0.1.143
+
+# Vector DB (Chroma ships its own ONNX-based embedder, no PyTorch needed)
+chromadb==0.5.18
+
+# Postgres
+psycopg2-binary==2.9.10
+sqlalchemy==2.0.35
+
+# PDF / utilities
+pypdf==5.1.0
+reportlab==4.2.5
+httpx==0.27.2
+
+# Evaluation (Phase 4)
+PyYAML==6.0.2

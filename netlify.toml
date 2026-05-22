@@ -1,0 +1,20 @@
+# Netlify build configuration.
+#
+# Netlify auto-detects Next.js; this file makes the setup explicit and
+# pins the Node version. NEXT_PUBLIC_API_BASE_URL is set in the Netlify
+# dashboard (Site settings → Environment variables) because it differs
+# per-environment.
+
+[build]
+  base    = "frontend"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The official Netlify Next.js plugin handles SSR, image optimization, etc.
+# Netlify auto-installs this for Next.js projects, but pinning here removes
+# any ambiguity.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
